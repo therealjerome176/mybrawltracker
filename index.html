@@ -265,8 +265,11 @@
         // =================================================
 
         // CORS bypass so your personal browser can read the API directly
-        const CORS_PROXY = "https://cors-anywhere.herokuapp.com/"; 
-        const API_URL = `${CORS_PROXY}https://api.brawlstars.com/v1/players/%23${PLAYER_TAG}`;
+        // A much cleaner, faster CORS proxy that works instantly
+        const CORS_PROXY = "https://corsproxy.io/?url="; 
+
+        // We encode the Supercell URL so the proxy reads it perfectly
+        const API_URL = `${CORS_PROXY}${encodeURIComponent(`https://api.brawlstars.com/v1/players/%23${PLAYER_TAG}`)}`;
 
         async function fetchBrawlStats() {
             try {
